@@ -1,90 +1,75 @@
+"use client";
 import Link from "next/link";
 import Image from "next/image";
-
+import { Menu, X } from "lucide-react";
+import { useRef, useState } from "react";
 import { GitHub } from "@/components/icons/github";
-import { NPM } from "@/components/icons/npm";
-import { Telegram } from "@/components/icons/telegram";
+import { OpenBuilder } from "./site-provider";
 
-const githubUrl = "https://github.com/DavidAsrorxonov/baseforge";
-const npmUrl = "https://www.npmjs.com/package/@baseforge/create";
-const telegramUrl = "https://t.me/whoisdave02";
-
-export function LandingNav() {
+export function LandingNav({ docs }: { docs: boolean }) {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 text-foreground backdrop-blur">
-      <div className="flex min-h-14 w-full flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          className="flex min-w-0 items-center gap-2 rounded-md transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          aria-label="BaseForge home"
-        >
+    <header
+      className="site-header"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
+      <div className="wrap flex items-center gap-4">
+        <Link prefetch={false} href="/" className="brand mr-auto">
           <Image
             src="/favicon/favicon-96x96.png"
+            width="30"
+            height="30"
             alt=""
-            width={28}
-            height={28}
-            className="h-7 w-7 shrink-0 rounded-sm"
-            priority
           />
-          <span className="text-lg font-semibold leading-none">BaseForge</span>
+          BaseForge
         </Link>
-
-        <nav
-          aria-label="Landing navigation"
-          className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground"
+        <button
+          ref={toggle}
+          className="order-last md:hidden p-1"
+          aria-label="Toggle navigation"
+          aria-controls="main-nav"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
         >
-          <Link
-            href="/builder"
-            className="transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            Builder
+          {open ? <X /> : <Menu />}
+        </button>
+        <nav
+          aria-label="Main"
+          id="main-nav"
+          data-open={open}
+          onClick={() => setOpen(false)}
+        >
+          <Link prefetch={false} href="/#supported-stack">
+            Stack
           </Link>
-          <a
-            href="#supported-stack"
-            className="transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            Supported Stack
-          </a>
+          <Link prefetch={false} href="/#cli">
+            CLI
+          </Link>
           <Link
+            prefetch={false}
             href="/docs"
-            className="transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-current={docs ? "page" : undefined}
           >
             Docs
           </Link>
-        </nav>
-
-        <nav
-          aria-label="External links"
-          className="flex items-center gap-5 text-sm text-muted-foreground"
-        >
           <a
-            href={npmUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 font-medium transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            href="https://github.com/DavidAsrorxonov/baseforge"
+            className="flex items-center gap-2"
           >
-            <NPM className="h-4 w-4 shrink-0 rounded-xs" aria-hidden="true" />
-            <span>NPM</span>
-          </a>
-          <a
-            href={githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2 font-medium transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <GitHub className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <GitHub className="size-4" />
             GitHub
           </a>
-          <a
-            href={telegramUrl}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Telegram"
-            className="inline-flex items-center justify-center transition hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <Telegram className="h-5 w-5" aria-hidden="true" />
-          </a>
         </nav>
+        <OpenBuilder docs={docs} />
       </div>
     </header>
   );

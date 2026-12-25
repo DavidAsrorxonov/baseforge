@@ -1,3 +1,4 @@
+import { resolvePreset } from "@/lib/builder/presets";
 import type { Metadata } from "next";
 
 import { BuilderShell } from "@/components/builder/builder-shell";
@@ -28,6 +29,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BuilderPage() {
-  return <BuilderShell />;
+export default async function BuilderPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ preset?: string | string[] }>;
+}) {
+  const preset = resolvePreset((await searchParams).preset);
+  return <BuilderShell key={preset} preset={preset} />;
 }

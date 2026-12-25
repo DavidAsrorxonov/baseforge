@@ -49,6 +49,8 @@ const baseNextPreviewFiles = [
   ".gitignore",
   "app/layout.tsx",
   "app/page.tsx",
+  "components/.gitkeep",
+  "lib/.gitkeep",
   "next.config.ts",
   "tsconfig.json",
 ] as const;
