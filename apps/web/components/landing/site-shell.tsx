@@ -9,16 +9,18 @@ import "./site.css";
 export function SiteShell({
   children,
   docs = false,
+  builder = false,
 }: {
   children: ReactNode;
   docs?: boolean;
+  builder?: boolean;
 }) {
   return (
     <div className={`forge ${GeistSans.variable} ${GeistMono.variable}`}>
       <SiteProvider>
-        <LandingNav docs={docs} />
+        <LandingNav docs={docs} builder={builder} />
         {children}
-        <LandingFooter docs={docs} />
+        {!builder && <LandingFooter docs={docs} />}
       </SiteProvider>
     </div>
   );

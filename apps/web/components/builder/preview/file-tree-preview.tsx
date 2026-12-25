@@ -17,7 +17,10 @@ export function FileTreePreview({
           {filePaths.length}
         </span>
       </div>
-      <pre className="max-h-96 overflow-auto rounded-md border border-border bg-muted p-3 text-xs leading-6 text-foreground">
+      <pre
+        tabIndex={0}
+        className="overflow-auto rounded-md border border-border bg-muted p-3 text-xs leading-6 text-foreground"
+      >
         <code>{formatFileTree(projectName, filePaths)}</code>
       </pre>
     </section>

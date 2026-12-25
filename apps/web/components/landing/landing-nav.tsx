@@ -6,7 +6,13 @@ import { useRef, useState } from "react";
 import { GitHub } from "@/components/icons/github";
 import { OpenBuilder } from "./site-provider";
 
-export function LandingNav({ docs }: { docs: boolean }) {
+export function LandingNav({
+  docs,
+  builder,
+}: {
+  docs: boolean;
+  builder: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   return (
@@ -23,7 +29,11 @@ export function LandingNav({ docs }: { docs: boolean }) {
       }}
     >
       <div className="wrap flex items-center gap-4">
-        <Link prefetch={false} href="/" className="brand mr-auto">
+        <Link
+          prefetch={false}
+          href="/"
+          className={builder ? "brand" : "brand mr-auto"}
+        >
           <Image
             src="/favicon/favicon-96x96.png"
             width="30"
@@ -32,6 +42,11 @@ export function LandingNav({ docs }: { docs: boolean }) {
           />
           BaseForge
         </Link>
+        {builder && (
+          <span className="mr-auto flex items-center gap-3 text-sm text-muted-foreground">
+            <span aria-hidden>/</span>Builder
+          </span>
+        )}
         <button
           ref={toggle}
           className="order-last md:hidden p-1"
@@ -69,7 +84,7 @@ export function LandingNav({ docs }: { docs: boolean }) {
             GitHub
           </a>
         </nav>
-        <OpenBuilder docs={docs} />
+        {!builder && <OpenBuilder docs={docs} />}
       </div>
     </header>
   );

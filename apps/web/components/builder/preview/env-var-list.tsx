@@ -38,7 +38,7 @@ export function EnvVarList({ envVars }: EnvVarListProps) {
         </p>
       )}
       <p className="mt-3 text-xs text-muted-foreground">
-        Values are placeholders in `.env.example`; set real secrets yourself.
+        Replace the placeholders in .env.example with your own values.
       </p>
     </section>
   );
