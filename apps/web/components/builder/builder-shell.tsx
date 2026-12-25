@@ -13,7 +13,6 @@ import { ProjectStep } from "@/components/builder/steps/project-step";
 import { StylingUiStep } from "@/components/builder/steps/styling-ui-step";
 // import { SupportedStackSection } from "@/components/builder/supported-stack-section";
 import {
-  createInitialBuilderState,
   type BuilderConfigPatch,
   updateBuilderConfig,
 } from "@/lib/builder/builder-state";
@@ -33,8 +32,12 @@ import { WizardProgress } from "./wizard-progress";
 import { WizardStepPanel } from "./wizard-step-panel";
 import { ArrowLeft } from "lucide-react";
 
-export function BuilderShell() {
-  const [builderState, setBuilderState] = useState(createInitialBuilderState);
+import { presetConfig, type Preset } from "@/lib/builder/presets";
+
+export function BuilderShell({ preset = "minimal" }: { preset?: Preset }) {
+  const [builderState, setBuilderState] = useState(() => ({
+    config: presetConfig(preset),
+  }));
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
 
   const currentStep = builderSteps[currentStepIndex];

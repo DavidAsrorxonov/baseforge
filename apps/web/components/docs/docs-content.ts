@@ -111,10 +111,19 @@ AUTH_SECRET="replace-with-a-long-random-secret"`,
 ] as const;
 
 export const scripts = [
-  ["dev", "Run the Next.js development server while editing the generated app."],
-  ["build", "Build the generated Next.js app and catch production build issues."],
+  [
+    "dev",
+    "Run the Next.js development server while editing the generated app.",
+  ],
+  [
+    "build",
+    "Build the generated Next.js app and catch production build issues.",
+  ],
   ["start", "Start the already-built app after `build` succeeds."],
-  ["typecheck", "Run TypeScript without emitting files before shipping changes."],
+  [
+    "typecheck",
+    "Run TypeScript without emitting files before shipping changes.",
+  ],
   [
     "db:generate",
     "Optional Prisma script for generating Prisma Client after schema edits.",
@@ -204,3 +213,12 @@ export const deploymentChecks = [
 
 export const deploymentEnvExample = `DATABASE_URL="postgresql://user:password@host:5432/production_db"
 AUTH_SECRET="set-this-in-your-hosting-provider"`;
+
+export function groupName(index: number) {
+  if (index < 0) return "";
+  return index < 3
+    ? "Getting started"
+    : index < 8
+      ? "Development"
+      : "Reference";
+}

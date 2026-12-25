@@ -52,7 +52,7 @@ function labels(metadata: readonly { label: string }[]): string[] {
   return metadata.map((option) => option.label);
 }
 
-describe("Phase 8 docs page", () => {
+describe("Documentation", () => {
   it("includes the required documentation sections and MVP stack source", () => {
     expect(docsSource).toContain("Overview");
     expect(docsSource).toContain("Web Builder Guide");
@@ -87,16 +87,24 @@ describe("Phase 8 docs page", () => {
     expect(docsSource).not.toContain("npm create @baseforge@latest");
     expect(docsRouteSource).not.toContain("how to use the CLI");
     expect(docsRouteSource).toContain("Use the BaseForge web builder");
-    expect(docsContentSource).toContain("Generated projects do not use `src/`.");
-    expect(docsContentSource).toContain("Auth.js credentials output is a scaffold");
+    expect(docsContentSource).toContain(
+      "Generated projects do not use `src/`.",
+    );
+    expect(docsContentSource).toContain(
+      "Auth.js credentials output is a scaffold",
+    );
     expect(docsSource).toContain("website builder flow");
   });
 
   it("includes practical generated-app guidance for setup, scripts, env vars, and deployment", () => {
     expect(docsSource).toContain("Before downloading");
     expect(docsContentSource).toContain("Do not mix npm and pnpm lockfiles");
-    expect(docsContentSource).toContain("BaseForge does not create the database");
-    expect(docsContentSource).toContain("Run Prisma scripts only when Prisma is selected");
+    expect(docsContentSource).toContain(
+      "BaseForge does not create the database",
+    );
+    expect(docsContentSource).toContain(
+      "Run Prisma scripts only when Prisma is selected",
+    );
     expect(docsContentSource).toContain("Set production environment variables");
   });
 
@@ -106,33 +114,36 @@ describe("Phase 8 docs page", () => {
     expect(docsContentSource).toContain("Docker PostgreSQL plus Prisma");
     expect(docsSource).toContain("Production environment example");
 
-    expect(featureNotesDataSource).toContain("Use the generated button component");
+    expect(featureNotesDataSource).toContain(
+      "Use the generated button component",
+    );
     expect(featureNotesDataSource).toContain("model Post");
-    expect(featureNotesDataSource).toContain("Replace the generated authorize placeholder");
+    expect(featureNotesDataSource).toContain(
+      "Replace the generated authorize placeholder",
+    );
     expect(featureNotesDataSource).toContain("docker compose up -d");
   });
 
   it("keeps dense docs navigation and code examples readable on small screens", () => {
-    expect(docsSidebarSource).toContain("grid gap-1");
-    expect(docsSidebarSource).toContain("break-words");
-    expect(docsSidebarSource).not.toContain("overflow-x-auto");
+    expect(docsSidebarSource).toContain("mobile-docs");
+    expect(docsSidebarSource).toContain("aria-current");
     expect(docsSidebarSource).not.toContain("whitespace-nowrap");
     expect(codeBlockSource).toContain("text-xs");
     expect(codeBlockSource).toContain("sm:text-sm");
     expect(codeBlockSource).toContain("min-w-0");
-    expect(codeBlockSource).toContain("pr-14");
-    expect(codeBlockSource).toContain('<div className="relative w-full max-w-full min-w-0">');
-    expect(codeBlockSource).toContain("<pre className=");
+    expect(codeBlockSource).toContain("overflow-x-auto");
+    expect(codeBlockSource).toContain("<CopyButton");
+    expect(codeBlockSource).toMatch(/<pre\s+className="[^"]*overflow-x-auto/);
     expect(featureNotesSource).toContain("min-w-0");
     expect(docsSource).toContain('className="mt-3 grid min-w-0 gap-3"');
     expect(docsSource).toContain('className="mt-2 min-w-0"');
   });
 
   it("keeps navigation connected between landing, builder, and docs", () => {
-    expect(docsSource).toContain('href="/"');
+    expect(docsSource).toContain("<SiteShell docs");
     expect(docsSource).toContain('href="/builder"');
-    expect(docsSource).toContain('href="/docs"');
-    expect(landingNavSource).toContain('href="/builder"');
+    expect(landingNavSource).toContain('href="/"');
+    expect(landingNavSource).toContain("<OpenBuilder");
     expect(landingNavSource).toContain('href="/docs"');
   });
 });
