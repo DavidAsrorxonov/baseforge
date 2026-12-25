@@ -1,5 +1,7 @@
 "use client";
 
+import { FileArchive } from "lucide-react";
+import { CopyButton } from "@/components/landing/copy-button";
 import { useMemo, useState } from "react";
 
 import type { BaseForgeConfig } from "@baseforge/schema";
@@ -37,12 +39,6 @@ export function DownloadStep({ config, validation }: DownloadStepProps) {
       };
     }
   }, [config]);
-  const summaryItems =
-    previewState.preview?.stackSummary.filter((item) =>
-      ["Framework", "UI", "Database", "ORM", "Auth", "Docker"].includes(
-        item.label,
-      ),
-    ) ?? [];
   const isGenerating = status === "generating";
 
   async function downloadProject() {
@@ -74,71 +70,45 @@ export function DownloadStep({ config, validation }: DownloadStepProps) {
     }
   }
 
+  const commands = [
+    "cd " + config.name,
+    config.packageManager + " install",
+    config.packageManager === "npm" ? "npm run dev" : "pnpm dev",
+  ].join("\n");
   return (
     <div className="space-y-5">
-      <section className="rounded-md border border-border bg-background p-4">
-        <h3 className="text-sm font-semibold text-foreground">
-          Project summary
-        </h3>
-        <dl className="mt-3 grid gap-3 sm:grid-cols-2">
-          <div>
-            <dt className="text-xs font-medium text-muted-foreground">
-              Project name
-            </dt>
-            <dd className="mt-0.5 font-mono text-sm text-foreground break-all">
-              {config.name}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs font-medium text-muted-foreground">
-              Package manager
-            </dt>
-            <dd className="mt-0.5 font-mono text-sm text-foreground">
-              {config.packageManager}
-            </dd>
-          </div>
-        </dl>
-      </section>
-
-      <section className="rounded-md border border-border bg-background p-4">
-        <h3 className="text-sm font-semibold text-foreground">
-          Selected stack
-        </h3>
-        <dl className="mt-3 grid gap-x-4 gap-y-2 sm:grid-cols-2">
-          {summaryItems.length > 0 ? (
-            summaryItems.map((item) => (
-              <div key={item.label} className="min-w-0">
-                <dt className="text-xs font-medium text-muted-foreground">
-                  {item.label}
-                </dt>
-                <dd className="mt-0.5 text-sm text-foreground wrap-break-word">
-                  {item.value}
-                </dd>
-              </div>
-            ))
-          ) : (
-            <div className="min-w-0">
-              <dt className="sr-only">Selected stack status</dt>
-              <dd className="text-sm text-muted-foreground">
-                Review the selected stack before generating.
-              </dd>
-            </div>
-          )}
-        </dl>
-      </section>
-
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted-foreground">
-          Creates `{config.name}.zip` in your browser. Generated code is not run
-          or installed.
-        </p>
+      <div className="archive">
+        <FileArchive size={32} />
+        <div className="min-w-0">
+          <h2>{config.name}.zip</h2>
+          <p>
+            {previewState.preview?.filePaths.length ?? 0} files ·{" "}
+            {config.packageManager}
+          </p>
+        </div>
         <DownloadButton
           isGenerating={isGenerating}
           onClick={() => void downloadProject()}
         />
       </div>
-
       <DownloadStatus status={status} message={message} />
+      <div className="install">
+        <h2>Run locally</h2>
+        <p>
+          Extract the ZIP, then run these commands from the folder containing
+          your project.
+        </p>
+        <div>
+          <pre>
+            <code>{commands}</code>
+          </pre>
+          <CopyButton text={commands} />
+        </div>
+        <p>
+          Review the generated README for environment variables and feature
+          setup. BaseForge does not install or run your code.
+        </p>
+      </div>
     </div>
   );
 }

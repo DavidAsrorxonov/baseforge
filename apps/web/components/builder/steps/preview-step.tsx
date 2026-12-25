@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { BaseForgeConfig } from "@baseforge/schema";
 
 import { DependencyList } from "@/components/builder/preview/dependency-list";
@@ -16,6 +17,7 @@ type PreviewStepProps = {
 };
 
 export function PreviewStep({ config, validation }: PreviewStepProps) {
+  const [view, setView] = useState("Files");
   const errorMessages = Object.values(validation.errors).filter(Boolean);
 
   if (!validation.isValid) {
@@ -46,26 +48,46 @@ export function PreviewStep({ config, validation }: PreviewStepProps) {
   }
 
   return (
-    <div className="space-y-4">
-      <StackSummary items={preview.stackSummary} />
-      <div className="grid gap-4 xl:grid-cols-2">
-        <DependencyList
-          title="Dependencies"
-          dependencies={preview.dependencies}
-        />
-        <DependencyList
-          title="Dev dependencies"
-          dependencies={preview.devDependencies}
-        />
+    <div className="review">
+      <div role="group" aria-label="Preview details" className="review-switch">
+        {["Files", "Stack", "Packages", "Scripts & env"].map((label) => (
+          <button
+            type="button"
+            key={label}
+            aria-pressed={view === label}
+            onClick={() => setView(label)}
+          >
+            {label}
+          </button>
+        ))}
       </div>
-      <div className="grid gap-4 xl:grid-cols-2">
-        <ScriptList scripts={preview.scripts} />
-        <EnvVarList envVars={preview.envVars} />
+      <div className="space-y-3" key={view}>
+        {view === "Files" && (
+          <FileTreePreview
+            projectName={config.name}
+            filePaths={preview.filePaths}
+          />
+        )}
+        {view === "Stack" && <StackSummary items={preview.stackSummary} />}
+        {view === "Packages" && (
+          <>
+            <DependencyList
+              title="Dependencies"
+              dependencies={preview.dependencies}
+            />
+            <DependencyList
+              title="Dev dependencies"
+              dependencies={preview.devDependencies}
+            />
+          </>
+        )}
+        {view === "Scripts & env" && (
+          <>
+            <ScriptList scripts={preview.scripts} />
+            <EnvVarList envVars={preview.envVars} />
+          </>
+        )}
       </div>
-      <FileTreePreview
-        projectName={config.name}
-        filePaths={preview.filePaths}
-      />
     </div>
   );
 }

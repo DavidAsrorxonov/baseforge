@@ -1,3 +1,5 @@
+import { SiteShell } from "@/components/landing/site-shell";
+import "./builder.css";
 import { resolvePreset } from "@/lib/builder/presets";
 import type { Metadata } from "next";
 
@@ -35,5 +37,9 @@ export default async function BuilderPage({
   searchParams: Promise<{ preset?: string | string[] }>;
 }) {
   const preset = resolvePreset((await searchParams).preset);
-  return <BuilderShell key={preset} preset={preset} />;
+  return (
+    <SiteShell builder>
+      <BuilderShell key={preset} preset={preset} />
+    </SiteShell>
+  );
 }
