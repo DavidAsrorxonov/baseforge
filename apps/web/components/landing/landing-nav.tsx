@@ -84,7 +84,7 @@ export function LandingNav({
             GitHub
           </a>
         </nav>
-        {!builder && <OpenBuilder docs={docs} />}
+        {!builder && <OpenBuilder />}
       </div>
     </header>
   );
