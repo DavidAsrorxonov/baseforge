@@ -3,6 +3,7 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import { MotionConfig, motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { Preset } from "@/lib/builder/presets";
 
 const Selection = createContext<{
@@ -22,13 +23,14 @@ export function SiteProvider({ children }: { children: ReactNode }) {
     </Selection.Provider>
   );
 }
-export function OpenBuilder({ docs = false }: { docs?: boolean }) {
+export function OpenBuilder() {
+  const onHomepage = usePathname() === "/";
   const { preset } = useSelection();
   return (
     <Link
       prefetch={false}
       className="action"
-      href={docs ? "/builder" : "/builder?preset=" + preset}
+      href={onHomepage ? "/builder?preset=" + preset : "/builder"}
     >
       Open Builder <ArrowRight size={16} />
     </Link>
